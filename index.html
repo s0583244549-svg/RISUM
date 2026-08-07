@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>רישום לקבוצת מיומנויות חברתיות — מרכז תפנית</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;700&display=swap');
+
+  :root{
+    --cream:#F7F4EE;
+    --cream-deep:#EFE9DE;
+    --navy:#1F3A5F;
+    --navy-soft:#33507A;
+    --burgundy:#7B2D3A;
+    --green:#5C7A5C;
+    --ink:#2A2A28;
+    --muted:#7A7568;
+    --line:#DcD4C6;
+    --white:#FFFDF9;
+    --error:#B23A3A;
+    --radius:14px;
+    --shadow:0 10px 40px -18px rgba(31,58,95,.30);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--cream);color:var(--ink);
+    font-family:'Heebo',system-ui,Arial,sans-serif;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:32px 20px 80px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    text-align:center;padding:28px 0 8px;position:relative;
+  }
+  .hero .mark{width:118px;height:auto;margin:0 auto 6px;display:block;opacity:.96}
+  .hero h1{
+    font-family:'Frank Ruhl Libre',serif;font-weight:900;
+    color:var(--navy);font-size:clamp(28px,6vw,44px);
+    margin:6px 0 4px;letter-spacing:-.5px;
+  }
+  .hero .brand{
+    font-family:'Frank Ruhl Libre',serif;font-weight:700;color:var(--burgundy);
+    font-size:15px;letter-spacing:2px;margin-bottom:2px;
+  }
+  .hero .tagline{color:var(--muted);font-size:15px;margin-top:2px}
+  .hero .lede{
+    max-width:540px;margin:16px auto 0;color:var(--navy-soft);font-size:16px;
+  }
+
+  /* ---------- Signature ribbon: tangle -> bloom ---------- */
+  .ribbon{margin:26px auto 4px;max-width:560px}
+  .ribbon svg{width:100%;height:44px;display:block}
+
+  /* ---------- Card / sections ---------- */
+  form{margin-top:20px}
+  .card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 24px;margin-bottom:20px;box-shadow:var(--shadow);
+  }
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin:0 0 18px}
+  .sec-head .eyebrow{
+    font-family:'Frank Ruhl Libre',serif;font-weight:700;color:var(--burgundy);
+    font-size:13px;letter-spacing:1px;white-space:nowrap;
+  }
+  .sec-head h2{
+    font-family:'Frank Ruhl Libre',serif;font-weight:700;color:var(--navy);
+    font-size:21px;margin:0;
+  }
+  .sec-head .rule{flex:1;height:1px;background:var(--line);align-self:center}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+  .grid .full{grid-column:1 / -1}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+
+  label{display:block;font-weight:500;color:var(--navy);font-size:14.5px;margin-bottom:6px}
+  label .req{color:var(--burgundy);margin-inline-start:3px}
+  input[type=text],input[type=tel],input[type=email],input[type=date],input[type=number],select,textarea{
+    width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;
+    background:var(--cream);color:var(--ink);font-family:inherit;font-size:15px;
+    transition:border-color .18s, box-shadow .18s, background .18s;
+  }
+  textarea{resize:vertical;min-height:88px}
+  input:focus,select:focus,textarea:focus{
+    outline:none;border-color:var(--navy);background:var(--white);
+    box-shadow:0 0 0 4px rgba(31,58,95,.10);
+  }
+  input.invalid,select.invalid,textarea.invalid{
+    border-color:var(--error);box-shadow:0 0 0 4px rgba(178,58,58,.08);
+  }
+  .hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .err{font-size:12.5px;color:var(--error);margin-top:5px;display:none}
+  .err.show{display:block}
+
+  /* choice chips */
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{
+    position:relative;
+  }
+  .chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .chip span{
+    display:inline-block;padding:9px 15px;border:1.5px solid var(--line);border-radius:999px;
+    background:var(--cream);font-size:14px;color:var(--navy);cursor:pointer;transition:all .16s;
+  }
+  .chip input:checked + span{
+    background:var(--navy);color:var(--white);border-color:var(--navy);
+  }
+  .chip input:focus-visible + span{box-shadow:0 0 0 4px rgba(31,58,95,.15)}
+
+  /* skills selection (CAREERS) */
+  .skills-intro{color:var(--navy-soft);font-size:14.5px;margin:0 0 4px}
+  .skills-count{font-size:13px;color:var(--muted);margin-bottom:16px}
+  .skills-count b{color:var(--burgundy)}
+  .catgroup{margin-bottom:16px}
+  .catgroup > .cat-label{
+    font-family:'Frank Ruhl Libre',serif;font-weight:700;color:var(--burgundy);
+    font-size:14px;letter-spacing:.5px;margin:0 0 8px;display:flex;align-items:center;gap:8px;
+  }
+  .catgroup > .cat-label::after{content:"";flex:1;height:1px;background:var(--line)}
+  .skill{
+    display:flex;align-items:center;gap:10px;padding:9px 12px;border:1.5px solid var(--line);
+    border-radius:10px;background:var(--cream);cursor:pointer;transition:all .15s;margin-bottom:7px;
+  }
+  .skill:hover{border-color:var(--navy-soft)}
+  .skill input{width:18px;height:18px;accent-color:var(--navy);flex:none;cursor:pointer}
+  .skill span{font-size:14.5px;color:var(--ink)}
+  .skill.on{background:var(--white);border-color:var(--navy);box-shadow:0 0 0 3px rgba(31,58,95,.08)}
+  .skill.lock{opacity:.5}
+  .skill.lock input{cursor:not-allowed}
+
+  /* consent */
+  .consent{display:flex;gap:11px;align-items:flex-start;background:var(--cream-deep);
+    border:1px solid var(--line);border-radius:10px;padding:14px 15px}
+  .consent input{margin-top:4px;width:18px;height:18px;accent-color:var(--navy);flex:none}
+  .consent label{margin:0;font-weight:400;color:var(--ink);font-size:14px}
+
+  /* actions */
+  .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:6px}
+  .btn{
+    font-family:'Heebo',sans-serif;font-weight:700;font-size:16px;cursor:pointer;
+    border:none;border-radius:11px;padding:14px 30px;transition:transform .12s, box-shadow .2s, background .2s;
+  }
+  .btn-primary{background:var(--navy);color:var(--white);box-shadow:0 8px 22px -10px rgba(31,58,95,.6)}
+  .btn-primary:hover{background:#16304f;transform:translateY(-1px)}
+  .btn-primary:active{transform:translateY(0)}
+  .btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--navy)}
+  .actions .note{color:var(--muted);font-size:13px}
+
+  /* success */
+  .done{
+    display:none;text-align:center;background:var(--white);border:1px solid var(--line);
+    border-radius:var(--radius);padding:44px 26px;box-shadow:var(--shadow);
+  }
+  .done.show{display:block;animation:rise .5s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .done .bloom{width:70px;height:70px;margin:0 auto 14px}
+  .done h2{font-family:'Frank Ruhl Libre',serif;color:var(--navy);font-size:26px;margin:0 0 8px}
+  .done p{color:var(--navy-soft);max-width:440px;margin:0 auto 18px}
+  .done .summary{
+    text-align:right;background:var(--cream);border:1px dashed var(--line);border-radius:10px;
+    padding:16px 18px;max-width:480px;margin:0 auto 20px;font-size:14px;color:var(--ink);
+  }
+  .done .summary b{color:var(--navy)}
+
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
+  footer .sep{color:var(--burgundy);margin:0 8px}
+  .foot-services{color:var(--green);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <img class="mark" src="data:image/png;base64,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" alt="מרכז תפנית">
+    <div class="brand">מרכז תפנית</div>
+    <h1>קבוצת מיומנויות חברתיות</h1>
+    <div class="tagline">משנים התנהגות · משנים חיים</div>
+    <p class="lede">אנו מפעילים קבוצות קטנות ומובנות לפיתוח מיומנויות חברתיות, המבוססות על השיטה ההתנהגותית. הייחוד שלנו הוא בתרגול חוזר של הנלמד והכללתו לסביבות היום־יום — בבית, בכיתה ובחצר — לצד הדרכת הורים מקבילה, כדי שהשינוי יהיה משמעותי, יציב ואפקטיבי לאורך זמן.</p>
+    <p class="lede" style="margin-top:12px">מלאו את הפרטים ובחרו את המיומנויות החשובות לכם, ונחזור אליכם לשיחת התאמה קצרה.</p>
+  </header>
+
+  <!-- FORM -->
+  <form id="regForm" novalidate>
+
+    <!-- child -->
+    <section class="card">
+      <div class="sec-head">
+        <span class="eyebrow">פרטי הילד/ה</span>
+        <span class="rule"></span>
+      </div>
+      <div class="grid">
+        <div>
+          <label for="childName">שם הילד/ה<span class="req">*</span></label>
+          <input type="text" id="childName" name="childName" autocomplete="off">
+          <div class="err" data-for="childName">נא למלא את שם הילד/ה</div>
+        </div>
+        <div>
+          <label for="childAge">גיל<span class="req">*</span></label>
+          <input type="number" id="childAge" name="childAge" min="2" max="18" inputmode="numeric">
+          <div class="err" data-for="childAge">נא להזין גיל בין 2 ל־18</div>
+        </div>
+        <div>
+          <label for="grade">כיתה / גן</label>
+          <input type="text" id="grade" name="grade" placeholder="למשל: כיתה ג'">
+        </div>
+        <div>
+          <label for="school">מסגרת חינוכית</label>
+          <input type="text" id="school" name="school" placeholder="שם בית הספר / הגן">
+        </div>
+      </div>
+    </section>
+
+    <!-- parent -->
+    <section class="card">
+      <div class="sec-head">
+        <span class="eyebrow">פרטי ההורה</span>
+        <span class="rule"></span>
+      </div>
+      <div class="grid">
+        <div>
+          <label for="parentName">שם מלא<span class="req">*</span></label>
+          <input type="text" id="parentName" name="parentName" autocomplete="name">
+          <div class="err" data-for="parentName">נא למלא שם מלא</div>
+        </div>
+        <div>
+          <label for="relation">קרבה לילד/ה</label>
+          <select id="relation" name="relation">
+            <option value="">בחרו…</option>
+            <option>אמא</option><option>אבא</option>
+            <option>אפוטרופוס/ית</option><option>אחר</option>
+          </select>
+        </div>
+        <div>
+          <label for="phone">טלפון<span class="req">*</span></label>
+          <input type="tel" id="phone" name="phone" inputmode="tel" placeholder="050-0000000" autocomplete="tel">
+          <div class="err" data-for="phone">נא להזין מספר טלפון תקין</div>
+        </div>
+        <div>
+          <label for="email">דוא״ל</label>
+          <input type="email" id="email" name="email" inputmode="email" placeholder="name@example.com" autocomplete="email">
+          <div class="err" data-for="email">כתובת הדוא״ל אינה תקינה</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- program fit -->
+    <section class="card">
+      <div class="sec-head">
+        <span class="eyebrow">בחירת מיומנויות למיקוד</span>
+        <span class="rule"></span>
+      </div>
+
+      <p class="skills-intro">כחלק מבניית התוכנית האישית, נשמח להתמקד במיומנויות החשובות ביותר עבור הילד/ה בשלב זה.</p>
+      <p class="skills-count">סמנו עד <b>3</b> מיומנויות · נבחרו: <b><span id="skillCount">0</span>/3</b></p>
+
+      <div id="skills">
+        <div class="catgroup">
+          <div class="cat-label">תקשורת</div>
+          <label class="skill"><input type="checkbox" name="skills" value="לקיחת תורות בשיחה"><span>לקיחת תורות בשיחה</span></label>
+          <label class="skill"><input type="checkbox" name="skills" value="שימוש במילים ״תודה״ ו״בבקשה״"><span>שימוש במילים ״תודה״ ו״בבקשה״</span></label>
+        </div>
+
+        <div class="catgroup">
+          <div class="cat-label">שיתוף פעולה</div>
+          <label class="skill"><input type="checkbox" name="skills" value="הקשבה ותשומת לב לאחרים"><span>הקשבה ותשומת לב לאחרים</span></label>
+          <label class="skill"><input type="checkbox" name="skills" value="מילוי הוראות ובקשות של סמכות"><span>מילוי הוראות ובקשות של סמכות</span></label>
+          <label class="skill"><input type="checkbox" name="skills" value="ריכוז בעבודה עצמית ללא הפרעה"><span>ריכוז בעבודה עצמית ללא הפרעה</span></label>
+        </div>
+
+        <div class="catgroup">
+          <div class="cat-label">עמידה על זכויות</div>
+          <label class="skill"><input type="checkbox" name="skills" value="הבעת רגשות בצורה מילולית ומותאמת"><span>הבעת רגשות בצורה מילולית ומותאמת</span></label>
+          <label class="skill"><input type="checkbox" name="skills" value="בקשת עזרה כשנתקלים בקושי"><span>בקשת עזרה כשנתקלים בקושי</span></label>
+          <label class="skill"><input type="checkbox" name="skills" value="תמיכה בחבר או הגנה על אחר"><span>תמיכה בחבר או הגנה על אחר</span></label>
+        </div>
+
+        <div class="catgroup">
+          <div class="cat-label">אחריות</div>
+          <label class="skill"><input type="checkbox" name="skills" value="שמירה על רכוש הזולת ורכוש ביה״ס"><span>שמירה על רכוש הזולת ורכוש ביה״ס</span></label>
+          <label class="skill"><input type="checkbox" name="skills" value="בחירה ב״דבר הנכון לעשות״ (יושרה)"><span>בחירה ב״דבר הנכון לעשות״ (יושרה)</span></label>
+          <label class="skill"><input type="checkbox" name="skills" value="לקיחת אחריות על חלקו בעבודה קבוצתית"><span>לקיחת אחריות על חלקו בעבודה קבוצתית</span></label>
+        </div>
+
+        <div class="catgroup">
+          <div class="cat-label">אמפתיה</div>
+          <label class="skill"><input type="checkbox" name="skills" value="עידוד חברים והבעת תמיכה"><span>עידוד חברים והבעת תמיכה</span></label>
+          <label class="skill"><input type="checkbox" name="skills" value="עשיית מחווה נחמדה עבור חבר"><span>עשיית מחווה נחמדה עבור חבר</span></label>
+        </div>
+
+        <div class="catgroup">
+          <div class="cat-label">מעורבות</div>
+          <label class="skill"><input type="checkbox" name="skills" value="יוזמה והזמנת חברים למשחק או פעילות"><span>יוזמה והזמנת חברים למשחק או פעילות</span></label>
+          <label class="skill"><input type="checkbox" name="skills" value="יצירת קשרים חיוביים עם קבוצת השווים"><span>יצירת קשרים חיוביים עם קבוצת השווים</span></label>
+          <label class="skill"><input type="checkbox" name="skills" value="הצגת העצמי (היכרות) בסיטואציות חדשות"><span>הצגת העצמי (היכרות) בסיטואציות חדשות</span></label>
+        </div>
+
+        <div class="catgroup">
+          <div class="cat-label">שליטה עצמית</div>
+          <label class="skill"><input type="checkbox" name="skills" value="התפשרות וויתור בעת הצורך"><span>התפשרות וויתור בעת הצורך</span></label>
+          <label class="skill"><input type="checkbox" name="skills" value="שמירה על רוגע מול ביקורת"><span>שמירה על רוגע מול ביקורת</span></label>
+          <label class="skill"><input type="checkbox" name="skills" value="שמירה על רוגע במצבי אי־הסכמה"><span>שמירה על רוגע במצבי אי־הסכמה</span></label>
+          <label class="skill"><input type="checkbox" name="skills" value="תגובה מווסתת לפגיעה פיזית (דחיפה/מכה)"><span>תגובה מווסתת לפגיעה פיזית (דחיפה/מכה)</span></label>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:8px">
+        <div>
+          <label for="prefDay">ימים מועדפים</label>
+          <select id="prefDay" name="prefDay">
+            <option value="">גמיש</option>
+            <option>ראשון</option><option>שני</option><option>שלישי</option>
+            <option>רביעי</option><option>חמישי</option><option>שישי</option>
+          </select>
+        </div>
+        <div>
+          <label for="prefTime">שעה מועדפת</label>
+          <select id="prefTime" name="prefTime">
+            <option value="">גמיש</option>
+            <option>אחר הצהריים המוקדם (16:00–17:30)</option>
+            <option>אחר הצהריים המאוחר (17:30–19:00)</option>
+            <option>ערב (19:00 ואילך)</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="notes">רקע נוסף שחשוב שנדע</label>
+          <textarea id="notes" name="notes" placeholder="אבחונים קיימים, תחומי עניין, רגישויות, או כל דבר שיעזור לנו להתאים את הקבוצה"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- consent + submit -->
+    <section class="card">
+      <div class="consent">
+        <input type="checkbox" id="consent" name="consent">
+        <label for="consent">אני מאשר/ת שמרכז תפנית ייצור עמי קשר בנוגע לרישום, ומסכים/ה לשמירת הפרטים לצורך תיאום השירות.<span class="req">*</span></label>
+      </div>
+      <div class="err" data-for="consent" style="margin-top:8px">יש לאשר יצירת קשר כדי לשלוח את הטופס</div>
+
+      <div class="actions" style="margin-top:20px">
+        <button type="submit" class="btn btn-primary">שליחת הרישום</button>
+        <button type="button" class="btn btn-ghost" id="resetBtn">ניקוי טופס</button>
+        <span class="note">שדות המסומנים ב־<span style="color:var(--burgundy)">*</span> הם חובה</span>
+      </div>
+    </section>
+  </form>
+
+  <!-- SUCCESS -->
+  <div class="done" id="done" role="status" aria-live="polite">
+    <svg class="bloom" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="35" cy="35" r="33" stroke="#5C7A5C" stroke-width="2"/>
+      <path d="M22 36 l9 9 l17 -19" stroke="#1F3A5F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h2>הרישום נשלח</h2>
+    <p>תודה! קיבלנו את הפרטים ונחזור אליכם לשיחת התאמה קצרה בימים הקרובים.</p>
+    <div class="summary" id="summary"></div>
+    <div class="actions" style="justify-content:center">
+      <button type="button" class="btn btn-ghost" id="openMail">שליחה גם בדוא״ל</button>
+      <button type="button" class="btn btn-primary" id="newBtn">רישום נוסף</button>
+    </div>
+  </div>
+
+  <footer>
+    <div>טלפון: 058-3244549 <span class="sep">|</span> מייל: S0583244549@GMAIL.COM</div>
+    <div class="foot-services">הדרכת הורים · מיומנויות חברתיות · הכשרת צוותים · ABA</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const form = document.getElementById('regForm');
+  const done = document.getElementById('done');
+  const summary = document.getElementById('summary');
+
+  const required = ['childName','childAge','parentName','phone'];
+
+  function showErr(name, show){
+    const box = document.querySelector('.err[data-for="'+name+'"]');
+    const field = document.getElementById(name) || document.querySelector('[name="'+name+'"]');
+    if(box) box.classList.toggle('show', show);
+    if(field) field.classList.toggle('invalid', show);
+  }
+  function validEmail(v){ return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  function validPhone(v){ return /^[0-9\-\+\s()]{9,15}$/.test(v.trim()); }
+
+  function validate(){
+    let ok = true;
+    required.forEach(n=>{
+      const el = document.getElementById(n);
+      const empty = !el.value.trim();
+      showErr(n, empty);
+      if(empty) ok=false;
+    });
+    // age range
+    const age = document.getElementById('childAge');
+    if(age.value.trim()){
+      const a = Number(age.value);
+      const bad = !(a>=2 && a<=18);
+      showErr('childAge', bad); if(bad) ok=false;
+    }
+    // phone
+    const ph = document.getElementById('phone');
+    if(ph.value.trim() && !validPhone(ph.value)){ showErr('phone', true); ok=false; }
+    // email
+    const em = document.getElementById('email');
+    if(!validEmail(em.value)){ showErr('email', true); ok=false; }
+    // consent
+    const consent = document.getElementById('consent');
+    showErr('consent', !consent.checked);
+    if(!consent.checked) ok=false;
+    return ok;
+  }
+
+  // ---- skills selector: max 3, live count, lock others ----
+  const MAX_SKILLS = 3;
+  const skillBoxes = [...document.querySelectorAll('input[name="skills"]')];
+  const skillCountEl = document.getElementById('skillCount');
+  function refreshSkills(){
+    const checked = skillBoxes.filter(b=>b.checked);
+    if(skillCountEl) skillCountEl.textContent = checked.length;
+    const atMax = checked.length >= MAX_SKILLS;
+    skillBoxes.forEach(b=>{
+      const row = b.closest('.skill');
+      row.classList.toggle('on', b.checked);
+      const lock = atMax && !b.checked;
+      b.disabled = lock;
+      row.classList.toggle('lock', lock);
+    });
+  }
+  skillBoxes.forEach(b=> b.addEventListener('change', refreshSkills));
+  refreshSkills();
+
+  // live-clear errors
+  form.addEventListener('input', e=>{
+    const n = e.target.name;
+    if(n) showErr(n, false);
+  });
+  document.getElementById('consent').addEventListener('change', ()=>showErr('consent', false));
+
+  function collect(){
+    const g = id => (document.getElementById(id)?.value || '').trim();
+    const skills = [...document.querySelectorAll('input[name="skills"]:checked')].map(c=>c.value);
+    return {
+      childName:g('childName'), childAge:g('childAge'), grade:g('grade'), school:g('school'),
+      parentName:g('parentName'), relation:g('relation'), phone:g('phone'), email:g('email'),
+      skills, prefDay:g('prefDay'), prefTime:g('prefTime'), notes:g('notes')
+    };
+  }
+
+  function buildSummary(d){
+    const row = (k,v)=> v ? `<div><b>${k}:</b> ${v}</div>` : '';
+    summary.innerHTML =
+      row('שם הילד/ה', d.childName) +
+      row('גיל', d.childAge) +
+      row('כיתה / גן', d.grade) +
+      row('הורה', d.parentName + (d.relation? ' ('+d.relation+')':'')) +
+      row('טלפון', d.phone) +
+      row('דוא״ל', d.email) +
+      row('מיומנויות למיקוד', d.skills.join(' · ')) +
+      row('העדפת מועד', [d.prefDay, d.prefTime].filter(Boolean).join(' · ')) +
+      row('הערות', d.notes);
+  }
+
+  function mailtoLink(d){
+    const lines = [
+      'רישום חדש — תוכנית מיומנויות חברתיות',
+      '',
+      'שם הילד/ה: '+d.childName,
+      'גיל: '+d.childAge,
+      'כיתה/גן: '+d.grade,
+      'מסגרת: '+d.school,
+      '',
+      'הורה: '+d.parentName+(d.relation?' ('+d.relation+')':''),
+      'טלפון: '+d.phone,
+      'דוא״ל: '+d.email,
+      '',
+      'מיומנויות למיקוד: '+d.skills.join(' · '),
+      'ימים מועדפים: '+d.prefDay,
+      'שעה מועדפת: '+d.prefTime,
+      'הערות: '+d.notes
+    ].join('\n');
+    return 'mailto:S0583244549@GMAIL.COM'
+      + '?subject=' + encodeURIComponent('רישום מיומנויות חברתיות — '+d.childName)
+      + '&body=' + encodeURIComponent(lines);
+  }
+
+  // ============================================================
+  //  שליחה למייל דרך Formspree
+  //  1. היכנסי ל־https://formspree.io והירשמי עם המייל שלך
+  //  2. צרי טופס חדש והעתיקי את המזהה מהכתובת:
+  //     https://formspree.io/f/XXXXXXXX  ← החלק XXXXXXXX
+  //  3. הדביקי אותו כאן במקום המילה REPLACE_ME:
+  const FORMSPREE_ID = "meajozzq";
+  // ============================================================
+
+  function toEmailBody(d){
+    return [
+      'שם הילד/ה: '+d.childName,
+      'גיל: '+d.childAge,
+      'כיתה/גן: '+d.grade,
+      'מסגרת: '+d.school,
+      'הורה: '+d.parentName+(d.relation?' ('+d.relation+')':''),
+      'טלפון: '+d.phone,
+      'דוא״ל: '+d.email,
+      'מיומנויות למיקוד: '+d.skills.join(' · '),
+      'ימים מועדפים: '+d.prefDay,
+      'שעה מועדפת: '+d.prefTime,
+      'הערות: '+d.notes
+    ].join('\n');
+  }
+
+  function showSuccess(d){
+    buildSummary(d);
+    form.style.display='none';
+    done.classList.add('show');
+    done.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  let lastData=null;
+  form.addEventListener('submit', async e=>{
+    e.preventDefault();
+    if(!validate()){
+      const first = document.querySelector('.invalid');
+      if(first) first.scrollIntoView({behavior:'smooth',block:'center'});
+      return;
+    }
+    lastData = collect();
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const configured = FORMSPREE_ID && FORMSPREE_ID !== "REPLACE_ME";
+
+    if(configured){
+      const orig = submitBtn.textContent;
+      submitBtn.disabled = true; submitBtn.textContent = 'שולח…';
+      try{
+        const res = await fetch('https://formspree.io/f/'+FORMSPREE_ID, {
+          method:'POST',
+          headers:{'Accept':'application/json'},
+          body:(function(){
+            const fd = new FormData();
+            fd.append('שם הילד/ה', lastData.childName);
+            fd.append('גיל', lastData.childAge);
+            fd.append('כיתה/גן', lastData.grade);
+            fd.append('מסגרת', lastData.school);
+            fd.append('שם ההורה', lastData.parentName);
+            fd.append('קרבה', lastData.relation);
+            fd.append('טלפון', lastData.phone);
+            fd.append('דוא״ל', lastData.email);
+            fd.append('מיומנויות למיקוד', lastData.skills.join(' · '));
+            fd.append('ימים מועדפים', lastData.prefDay);
+            fd.append('שעה מועדפת', lastData.prefTime);
+            fd.append('הערות', lastData.notes);
+            fd.append('_subject', 'רישום מיומנויות חברתיות — '+lastData.childName);
+            fd.append('סיכום', toEmailBody(lastData));
+            return fd;
+          })()
+        });
+        submitBtn.disabled=false; submitBtn.textContent=orig;
+        if(res.ok){
+          showSuccess(lastData);
+        }else{
+          alert('אירעה תקלה בשליחה. אפשר לנסות שוב, או להשתמש בכפתור "שליחה גם בדוא״ל".');
+          showSuccess(lastData);
+        }
+      }catch(err){
+        submitBtn.disabled=false; submitBtn.textContent=orig;
+        alert('לא הצלחנו לשלוח כרגע (בעיית חיבור). הפרטים נשמרו במסך — אפשר לשלוח בדוא״ל.');
+        showSuccess(lastData);
+      }
+    }else{
+      // עד להזנת מזהה Formspree — מוצג מסך סיכום עם אפשרות שליחה בדוא״ל
+      showSuccess(lastData);
+    }
+  });
+
+  document.getElementById('openMail').addEventListener('click', ()=>{
+    if(lastData) window.location.href = mailtoLink(lastData);
+  });
+  document.getElementById('newBtn').addEventListener('click', ()=>{
+    form.reset();
+    skillBoxes.forEach(b=>b.disabled=false); refreshSkills();
+    document.querySelectorAll('.invalid').forEach(el=>el.classList.remove('invalid'));
+    document.querySelectorAll('.err.show').forEach(el=>el.classList.remove('show'));
+    done.classList.remove('show');
+    form.style.display='';
+    form.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  document.getElementById('resetBtn').addEventListener('click', ()=>{
+    form.reset();
+    skillBoxes.forEach(b=>b.disabled=false); refreshSkills();
+    document.querySelectorAll('.invalid').forEach(el=>el.classList.remove('invalid'));
+    document.querySelectorAll('.err.show').forEach(el=>el.classList.remove('show'));
+  });
+})();
+</script>
+</body>
+</html>
